@@ -17,7 +17,7 @@ services:
       - inference
 
     ports:
-      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:9931:9931"
 
     volumes:
       - ${MODELS_PATH}:/models:ro,Z
@@ -31,7 +31,7 @@ services:
       - --host
       - 0.0.0.0
       - --port
-      - "8080"
+      - "9931"
       - --api-key
       - ${LLAMA_API_KEY:?Set LLAMA_API_KEY in .env}
       - --tools
