@@ -13,8 +13,8 @@ services:
 
     ipc: host
 
-    networks:
-      - inference
+    # networks:
+    #   - inference
 
     ports:
       - "127.0.0.1:9931:9931"
@@ -37,7 +37,7 @@ services:
       - --tools
       - all
 
-networks:
-  inference:
-    name: llama-inference
-    external: true
+# networks:
+#   inference:
+#     name: llama-inference
+#     external: true

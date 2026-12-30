@@ -39,18 +39,14 @@ To switch GPU backends, set `LLAMA_BACKEND` to `vulkan` or `rocm` in `.env` and 
 
 ### 2. Start the server
 
-Create the shared Docker network once. It lets a separate Open WebUI project connect to llama.cpp.
-
-```bash
-docker network create llama-inference
-```
-
-Then validate the configuration and start the server.
+Compose creates a default network automatically. Validate the configuration and start the server.
 
 ```bash
 docker compose config --quiet
 docker compose up -d
 ```
+
+The server is available on the host at `http://127.0.0.1:9931`.
 
 ### 3. Check logs
 
@@ -58,7 +54,11 @@ docker compose up -d
 docker compose logs -f
 ```
 
-The server will be available at `http://127.0.0.1:8080`.
+### Optional Open WebUI integration
+
+To connect Open WebUI from a separate Compose project, create the shared network once with `docker network create llama-inference`. Uncomment both `networks` blocks in [`compose.yml`](./compose.yml), attach Open WebUI to the same external network, and run `docker compose up -d` in each project.
+
+In Open WebUI, set the OpenAI-compatible base URL to `http://llama-server:9931/v1` and use the API key from `.env`.
 
 ---
 
